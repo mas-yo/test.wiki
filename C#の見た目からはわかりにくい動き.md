@@ -179,6 +179,68 @@ public class Program
 
 # async/await
 
+```C#
+public async Task<int> GetDataAsync()
+{
+    await Task.Delay(1000); // Simulate an async operation
+    return 42;
+}
+```
+
+```C#
+public Task<int> GetDataAsync()
+{
+    var stateMachine = new GetDataAsyncStateMachine();
+    stateMachine.builder = AsyncTaskMethodBuilder<int>.Create();
+    stateMachine.state = -1;
+    stateMachine.builder.Start(ref stateMachine);
+    return stateMachine.builder.Task;
+}
+
+private struct GetDataAsyncStateMachine : IAsyncStateMachine
+{
+    public int state;
+    public AsyncTaskMethodBuilder<int> builder;
+    private TaskAwaiter awaiter;
+
+    public void MoveNext()
+    {
+        int result;
+        try
+        {
+            if (state == -1)
+            {
+                awaiter = Task.Delay(1000).GetAwaiter();
+                if (!awaiter.IsCompleted)
+                {
+                    state = 0;
+                    builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
+                    return;
+                }
+            }
+            else if (state == 0)
+            {
+                awaiter.GetResult();
+            }
+
+            result = 42;
+        }
+        catch (Exception ex)
+        {
+            builder.SetException(ex);
+            return;
+        }
+
+        builder.SetResult(result);
+    }
+
+    public void SetStateMachine(IAsyncStateMachine stateMachine)
+    {
+        builder.SetStateMachine(stateMachine);
+    }
+}
+
+```
 # 仮想関数呼び出し
 
 # ラムダ式
