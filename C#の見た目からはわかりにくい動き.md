@@ -1,0 +1,185 @@
+Welcome to the test wiki!
+# 値型と参照型
+
+```C#
+public class Program
+{
+	public class Hoge1
+	{
+	}
+	
+	public struct Hoge2
+	{
+	}
+	
+	public static void Func(Hoge1 h1, Hoge2 h2)
+	{
+	}
+	public static void Main()
+	{
+		var hoge1 = new Hoge1();    //こっちはヒープ
+		var hoge2 = new Hoge2();    //こっちはスタック
+		
+		Func(hoge1,    //こっちは参照渡し
+			 hoge2);   //こっちはコピー
+	}
+}
+```
+
+
+| 特徴              | 値型 (Value Type)                          | 参照型 (Reference Type)                 |
+|-------------------|--------------------------------------------|-----------------------------------------|
+| メモリの配置       | スタック                                   | ヒープ                                  |
+| コピー             | 値がコピーされる                            | 参照がコピーされる                      |
+| 割り当て方法       | 直接メモリに格納                             | ヒープに格納され、スタックに参照が格納される |
+| パフォーマンス     | 高速                                        | ヒープのため若干遅い                    |
+| 使用例             | 基本データ型（int, float, bool, structなど）  | クラス、配列、デリゲート、文字列など      |
+| メモリ管理         | スコープを外れると自動的に解放                | ガベージコレクタによって管理される       |
+
+
+
+
+# ボックス化
+
+```C#
+public class Program
+{
+    //何でも受け取れる関数
+	public static void Func(object obj)
+	{
+	}
+	public static void Main()
+	{
+		int a = 1;
+		Func(a);     //勝手に参照型になる
+	}
+}
+```
+
+
+# ガベージコレクタ
+
+```C#
+public class Program
+{
+	public class Hoge
+	{
+	}
+	public static void Func()
+	{
+		var a = new Hoge();    //ここでヒープに確保されたメモリは、この関数を抜けたあとGCにより開放される
+	}
+	public static void Main()
+	{
+		Func();
+	}
+}
+```
+
+# yield return
+
+```C#
+using System;
+using System.Collections.Generic;
+
+public class Program
+{
+    public static void Main()
+    {
+        foreach (var value in GetNumbers())
+        {
+            Console.WriteLine(value);
+        }
+    }
+
+    public static IEnumerable<int> GetNumbers()
+    {
+        yield return 1;
+        yield return 2;
+        yield return 3;
+    }
+}
+
+```
+
+↓
+
+```C#
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+public class Program
+{
+    public static void Main()
+    {
+        foreach (var value in GetNumbers())
+        {
+            Console.WriteLine(value);
+        }
+    }
+
+    public static IEnumerable<int> GetNumbers()
+    {
+        return new NumberEnumerable();
+    }
+
+    private class NumberEnumerable : IEnumerable<int>, IEnumerator<int>
+    {
+        private int currentState = -1;
+
+        public int Current
+        {
+            get
+            {
+                switch (currentState)
+                {
+                    case 0: return 1;
+                    case 1: return 2;
+                    case 2: return 3;
+                    default: throw new InvalidOperationException();
+                }
+            }
+        }
+
+        object IEnumerator.Current => Current;
+
+        public bool MoveNext()
+        {
+            currentState++;
+            return currentState < 3;
+        }
+
+        public void Reset()
+        {
+            currentState = -1;
+        }
+
+        public void Dispose()
+        {
+            // 必要に応じてリソースを解放
+        }
+
+        public IEnumerator<int> GetEnumerator()
+        {
+            return this;
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+}
+
+```
+
+
+
+
+# async/await
+
+# 仮想関数呼び出し
+
+# ラムダ式
+
