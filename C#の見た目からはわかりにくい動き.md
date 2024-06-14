@@ -243,5 +243,48 @@ private struct GetDataAsyncStateMachine : IAsyncStateMachine
 ```
 # 仮想関数呼び出し
 
+```C#
+using System;
+
+public class BaseClass
+{
+    public virtual void Display()
+    {
+        Console.WriteLine("BaseClass Display");
+    }
+}
+
+public class DerivedClass : BaseClass
+{
+    public override void Display()
+    {
+        Console.WriteLine("DerivedClass Display");
+    }
+}
+
+public class Program
+{
+    public static void Main()
+    {
+        BaseClass obj = new DerivedClass();
+        obj.Display();  // "DerivedClass Display" が出力される
+    }
+}
+```
+
+
+実行時の仕組み
+C#では、仮想関数の呼び出しは「仮想関数テーブル（Virtual Method Table, VMT）」または「仮想テーブル（vtable）」と呼ばれる仕組みを使って実現されます。以下はその仕組みの概要です：
+
+仮想テーブル（vtable）:
+
+各クラスには仮想テーブルがあり、そのクラスの仮想メソッドのアドレスが含まれています。
+クラスが仮想メソッドを持っている場合、オブジェクトには仮想テーブルへのポインタ（vptr）が含まれます。
+メソッド呼び出しの流れ:
+
+基底クラスの仮想メソッドをオーバーライドした派生クラスのオブジェクトが作成されると、そのオブジェクトのvptrは派生クラスの仮想テーブルを指します。
+仮想メソッドが呼び出されると、実行時にそのオブジェクトのvptrを介して正しい仮想テーブルを参照し、適切なメソッドが呼び出されます。
+
+
 # ラムダ式
 
