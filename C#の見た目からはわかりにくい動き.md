@@ -288,3 +288,52 @@ C#では、仮想関数の呼び出しは「仮想関数テーブル（Virtual M
 
 # ラムダ式
 
+```C#
+using System;
+using System.Collections.Generic;
+					
+public class Program
+{
+	public interface FunctionObject
+	{
+		public int Invoke(int a);
+	}
+	public class Func1 : FunctionObject
+	{
+		public int Invoke(int a)
+		{
+			return a * 2;
+		}
+	}
+	public class Func2 : FunctionObject
+	{
+		private int capturedValue;
+		public Func2(int capture)
+		{
+			this.capturedValue = capture;
+		}
+		public int Invoke(int a)
+		{
+			return a * capturedValue;
+		}
+	}
+	public static void ApplyFunc(List<int> list, FunctionObject func)
+	{
+		for (int i = 0;i < list.Count; i++)
+		{
+			list[i] = func.Invoke(list[i]);
+		}
+	}
+	public static void Main()
+	{
+		var list = new List<int>() { 1, 2, 3 };
+		
+		ApplyFunc(list, new Func2(3));
+		
+		foreach (var i in list)
+		{
+			Console.WriteLine(i);
+		}
+	}
+}
+```
