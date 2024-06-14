@@ -294,37 +294,6 @@ using System.Collections.Generic;
 					
 public class Program
 {
-	public interface FunctionObject
-	{
-		public int Invoke(int a);
-	}
-	public class Func1 : FunctionObject
-	{
-		public int Invoke(int a)
-		{
-			return a * 2;
-		}
-	}
-	public class Func2 : FunctionObject
-	{
-		private int capturedValue;
-		public Func2(int capture)
-		{
-			this.capturedValue = capture;
-		}
-		public int Invoke(int a)
-		{
-			return a * capturedValue;
-		}
-	}
-	public static void ApplyFunc2(List<int> list, FunctionObject func)
-	{
-		for (int i = 0;i < list.Count; i++)
-		{
-			list[i] = func.Invoke(list[i]);
-		}
-	}
-	
 	public static void ApplyFunc(List<int> list, Func<int, int> func)
 	{
 		for (int i = 0;i < list.Count; i++)
