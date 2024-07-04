@@ -83,6 +83,8 @@ public class Program
 
 # yield return
 
+IEnumerableを実装するクラスを定義しているのと同じ。
+
 ```C#
 using System;
 using System.Collections.Generic;
@@ -107,7 +109,7 @@ public class Program
 
 ```
 
-↓
+↓↓↓
 
 ```C#
 using System;
@@ -184,6 +186,8 @@ public class Program
 
 # async/await
 
+ステートマシンを作っているのと同じ
+
 ```C#
 public async Task<int> GetDataAsync()
 {
@@ -191,6 +195,8 @@ public async Task<int> GetDataAsync()
     return 42;
 }
 ```
+
+↓↓↓
 
 ```C#
 public Task<int> GetDataAsync()
@@ -247,6 +253,8 @@ private struct GetDataAsyncStateMachine : IAsyncStateMachine
 
 ```
 # 仮想関数呼び出し
+
+仮想関数テーブル（vtable）が自動的に実装される
 
 ```C#
 using System;
