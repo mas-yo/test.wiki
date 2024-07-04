@@ -1,5 +1,6 @@
-Welcome to the test wiki!
 # 値型と参照型
+
+型には値型と参照型があり、メモリ上の扱いが違う。その型が値型か参照型かは、定義をみないとわからない。
 
 ```C#
 public class Program
@@ -41,6 +42,8 @@ public class Program
 
 # ボックス化
 
+値型の変数をobject型の変数に代入すると、勝手に参照型になる。
+
 ```C#
 public class Program
 {
@@ -58,6 +61,8 @@ public class Program
 
 
 # ガベージコレクタ
+
+参照型の変数が参照しているメモリは、ガベージコレクタにより自動的に開放される。
 
 ```C#
 public class Program
